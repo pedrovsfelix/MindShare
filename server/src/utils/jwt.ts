@@ -7,17 +7,18 @@ export type JwtPayload = {
 
 export const signJwt = (payload: JwtPayload, expiresIn?: string) => {
   const secret: Secret = process.env.JWT_SECRET as unknown as Secret;
-  let options: SignOptions;
-  const expiration = expiresIn;
-  if (expiration) {
-    options = {
-      expiresIn: expiration as unknown as NonNullable<SignOptions["expiresIn"]>,
-    };
+  if (!secret) throw new Error("JWT_SECRET não configurado!");
+  const options: SignOptions = {};
+  if (expiresIn) {
+    options.expiresIn = expiresIn as unknown as NonNullable<
+      SignOptions["expiresIn"]
+    >;
   }
   return jwt.sign(payload, secret, options);
 };
 
 export const verifyJwt = (token: string) => {
   const secret: Secret = process.env.JWT_SECRET as unknown as Secret;
+  if (!secret) throw new Error("JWT_SECRET não configurado!");
   return jwt.verify(token, secret) as JwtPayload;
 };

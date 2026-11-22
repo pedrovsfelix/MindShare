@@ -14,7 +14,7 @@ export class AuthService {
     if (!existingUser) throw new Error("Usuário não cadastrado!");
     const compare = await comparePassword(data.password, existingUser.password);
     if (!compare) throw new Error("Senha inválida!");
-    return this.gerenerateTokens(existingUser);
+    return this.generateTokens(existingUser);
   }
 
   async register(data: RegisterInput) {
@@ -34,10 +34,10 @@ export class AuthService {
         password: hash,
       },
     });
-    return this.gerenerateTokens(user);
+    return this.generateTokens(user);
   }
 
-  gerenerateTokens(user: UserModel) {
+  generateTokens(user: UserModel) {
     const token = signJwt({ id: user.id, email: user.email }, "15m");
     const refreshToken = signJwt({ id: user.id, email: user.email }, "1d");
     return { token, refreshToken, user };
