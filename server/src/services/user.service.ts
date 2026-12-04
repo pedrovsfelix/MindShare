@@ -14,6 +14,7 @@ export class UserService {
       data: {
         name: data.name,
         email: data.email,
+        role: data.role ?? undefined,
       },
     });
   }

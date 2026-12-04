@@ -8,6 +8,9 @@ export class CreateUserInput {
 
   @Field(() => String)
   email!: string;
+
+  @Field(() => Role, { nullable: true })
+  role?: Role;
 }
 
 @InputType()
