@@ -6,6 +6,7 @@ export const CREATE_USER = gql`
       id
       name
       email
+      role
       createdAt
       updatedAt
     }
@@ -18,6 +19,7 @@ export const UPDATE_USER = gql`
       id
       name
       email
+      role
       createdAt
       updatedAt
     }
