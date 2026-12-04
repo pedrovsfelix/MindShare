@@ -44,18 +44,18 @@ export function Signup() {
 
   return (
     <div className="flex items-center min-h-[calc(100vh-4rem)] justify-center flex-col gap-6">
-      <img src={logo} className="w-64 h-22" />
+      <img src={logo} alt="MindShare" className="w-64 h-22" />
       <Card className="w-full max-w-md rounded-xl">
         <CardHeader>
           <CardTitle className="text-2xl font-bold">Crie sua conta</CardTitle>
           <CardDescription>
-            Informe seu nome, e-email e senha de acesso
+            Informe seu nome, e-mail e senha de acesso
           </CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="email">Nome</Label>
+              <Label htmlFor="name">Nome</Label>
               <Input
                 id="name"
                 placeholder="Seu nome"
@@ -76,7 +76,7 @@ export function Signup() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="email">Password</Label>
+              <Label htmlFor="password">Senha</Label>
               <Input
                 id="password"
                 type="password"

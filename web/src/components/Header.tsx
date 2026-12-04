@@ -22,7 +22,7 @@ export function Header() {
       {isAuthenticated && (
         <div className="flex justify-between w-full">
           <div className="min-w-48">
-            <img src={logoIcon} />
+            <img src={logoIcon} alt="MindShare" />
           </div>
           <div className="flex items-center gap-4">
             <Link to="/">
@@ -32,7 +32,7 @@ export function Header() {
                 variant={isIdeasPage ? "default" : "ghost"}
               >
                 <Lightbulb className="h-4 w-4" />
-                Ideais
+                Ideias
               </Button>
             </Link>
             <Link to="/members">
@@ -60,7 +60,12 @@ export function Header() {
                 </span>
               </div>
             </div>
-            <Button variant="ghost" size="icon" onClick={handleLogout}>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={handleLogout}
+              aria-label="Sair"
+            >
               <LogOut className="w-5 h-5" />
             </Button>
           </div>

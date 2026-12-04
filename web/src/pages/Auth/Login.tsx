@@ -32,8 +32,8 @@ export function Login() {
       if (loginMutate) {
         toast.success("Login realizado com sucesso!");
       }
-    } catch (error) {
-      toast.success("Falha ao realizar o login!");
+    } catch {
+      toast.error("Falha ao realizar o login!");
     } finally {
       setLoading(false);
     }
@@ -41,7 +41,7 @@ export function Login() {
 
   return (
     <div className="flex flex-col min-h-[calc(100vh-4rem)] items-center justify-center gap-6">
-      <img src={logo} className="w-64 h-22" />
+      <img src={logo} alt="MindShare" className="w-64 h-22" />
       <Card className="w-full max-w-md rounded-xl">
         <CardHeader>
           <CardTitle className="text-2xl font-bold">
@@ -65,7 +65,7 @@ export function Login() {
               />
             </div>
             <div>
-              <Label htmlFor="email">Senha</Label>
+              <Label htmlFor="password">Senha</Label>
               <Input
                 id="password"
                 type="password"
